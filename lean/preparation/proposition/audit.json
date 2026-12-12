@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-number quantifier includes the empty set and the one-vertex set.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The input and complete comparison graph share the same vertex count.",
+      "definitions": "Simple graphs have symmetric and irreflexive adjacency. Every finite vertex set can be relabeled by its cardinality.",
+      "dependencies": "Mathlib provides the finite index and simple graph types used in this clause.",
+      "hypotheses": "The premise requires the finite simple graph to embed in the torus.",
+      "nonvacuity": "A graph with one isolated vertex embeds by selecting any point of the torus.",
+      "quantifiers": "The target quantifies over every natural vertex count and every graph on the corresponding finite vertex set.",
+      "scope_and_credit": "Section One defines the matrix for a general simple graph. Nath and coauthors quantify over that graph class in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an edgeless graph the arc conditions are vacuous. Isolated vertices still receive distinct torus points.",
+      "clause": "torus-embeddability",
+      "conclusion": "The conditional conclusion covers the full union of the planar and genus-one cases.",
+      "definitions": "The torus is the product of two unit circles. Each arc is continuous and injective, with the prescribed endpoints and disjoint interior.",
+      "dependencies": "The product of unit spheres and the closed and open real intervals express the drawing directly.",
+      "hypotheses": "A planar drawing fits in a disk of the torus. Genus-one graphs embed in the torus by definition, so both source classes meet the premise.",
+      "nonvacuity": "A triangle admits a drawing in a disk of the torus with distinct vertices and disjoint edge interiors.",
+      "quantifiers": "For each graph the premise asks for a vertex placement and an arc for every edge. The endpoint ordering indexes each edge once.",
+      "scope_and_credit": "Printed page two identifies the planar and toroidal cases by genus zero and one. Printed page eleven combines them in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A planar graph is included through genus zero. With no edges the edge conditions impose no restrictions on the placement of vertex points.",
+      "clause": "chinese-orientable-genus",
+      "conclusion": "The Chinese genus bound comprises genus zero and genus one, which the Lean premise expresses by requesting a drawing in the torus.",
+      "definitions": "The corrected Chinese text names the graph as the object embedded and an orientable surface as the ambient space.",
+      "dependencies": "The correspondence uses the convention of minimum orientable genus and the standard torus represented by a product of circles.",
+      "hypotheses": "The stated vertex and edge conditions agree with injective vertex placement, endpoint-preserving simple arcs and pairwise separation of their interiors.",
+      "nonvacuity": "A single edge can be drawn within a disk of the torus using distinct vertex points and an arc joining them.",
+      "quantifiers": "For each graph the Chinese assumptions take the minimum over the orientable surfaces in which the given graph embeds.",
+      "scope_and_credit": "The new Chinese wording preserves the paper’s use of toroidal for genus one and its full planar or toroidal disjunction in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the matrix has no entries. At order one its sole entry is the zero diagonal entry.",
+      "clause": "common-neighborhood-matrix",
+      "conclusion": "The entries satisfy the common-neighborhood rule. Swapping the indices preserves the counting predicate, yielding symmetry over the reals.",
+      "definitions": "The diagonal entries are zero. An off-diagonal entry counts common neighbors. The endpoint exclusions follow from looplessness.",
+      "dependencies": "The code filters a finite universe, casts the cardinality to the reals, and establishes the Hermitian property.",
+      "hypotheses": "A finite simple graph supplies the counting domain and its symmetric adjacency.",
+      "nonvacuity": "For the triangle, distinct vertices have one common neighbor and give nonzero off-diagonal entries.",
+      "quantifiers": "The definition applies to every pair of vertices and counts each qualifying vertex once in the finite vertex set.",
+      "scope_and_credit": "Section One specifies a zero diagonal, corroborated by the adjacency square minus the degree matrix. The intervening diagonal-degree sentence is inconsistent with that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex type yields an empty spectrum and zero energy. Repeated zero eigenvalues each contribute zero.",
+      "clause": "cn-energy",
+      "conclusion": "The multiset map and sum implement the real common-neighborhood energy in Section One.",
+      "definitions": "The energy sums the absolute values of the eigenvalues in the spectrum multiset.",
+      "dependencies": "Mathlib supplies the indexed eigenvalues of a Hermitian matrix. The energy uses their absolute values.",
+      "hypotheses": "The real symmetric common-neighborhood matrix supplies the Hermitian property needed for its spectral definition.",
+      "nonvacuity": "The triangle has nonzero common-neighborhood eigenvalues and therefore nonzero energy.",
+      "quantifiers": "One eigenvalue is counted per vertex index, retaining each occurrence of a repeated value.",
+      "scope_and_credit": "Section One credits Alwardi and coauthors for the energy notion and explicitly counts eigenvalues with multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript applies the complete-graph formula at positive order. At order zero both empty spectra have zero energy.",
+      "clause": "same-order-complete-graph-bound",
+      "conclusion": "Negating the strict excess in the paper gives the weak real inequality in the target, including equality.",
+      "definitions": "The top simple graph is the complete graph, with an edge between each pair of distinct vertices.",
+      "dependencies": "Both sides use the same spectral function. The cited complete-graph closed form explains the numerical benchmark.",
+      "hypotheses": "The input graph meets the embedding premise. The comparator is defined for every vertex count.",
+      "nonvacuity": "The complete graph of order one embeds in the torus and realizes equality in the comparison.",
+      "quantifiers": "The implication is universal in vertex count and input graph. The comparison graph has that same vertex count.",
+      "scope_and_credit": "This is Nath and coauthors’ entire first conjecture. The benchmark cites Alwardi, Soner and Gutman, and Theorems Fifteen and Sixteen give the restricted commuting graph cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dc01640970c50be6fdcff4688b2c1f911b0263c1b9d538a0652a654197a9339",
+  "repository": "lean4human/L4H-20261212-042621-6E17-TorusEmbeddableGraphsSatisfyTheCommonNeighborhoodEnergyBound",
+  "reviewer_operation": "site-review-i3G5ubewVaIXbpeh4UG8grsImivsF6rVx0Sb8dqXWpA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both frozen language versions and Lean cover every finite simple graph in the planar or toroidal disjunction in Conjecture One. The corrected Chinese premise explicitly places the graph in the orientable surface. The source’s zero diagonal, off-diagonal common neighbor counts and spectral multiplicities are preserved. Negating the strict hyperenergetic comparison gives the weak bound against the complete graph of the same order. Lemma One cites the positive-order benchmark from Alwardi, Soner and Gutman. The empty graph uses the same definition through the empty spectrum. Theorems Fifteen and Sixteen treat commuting graphs of finite nonabelian groups.",
+  "source_digest": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016",
+  "target_id": "proposition"
+}

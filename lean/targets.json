@@ -24,6 +24,30 @@
           "value": "该猜想检验环面嵌入这一拓扑条件能否保证简单图的共同邻域能量至多为同阶完全图的能量。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty vertex type gives an empty spectrum and zero energy on both sides. The manuscript gives the complete graph formula for positive order.",
+        "correspondence": {
+          "conclusion": "The energy of the input graph is at most that of the complete graph with the same number of vertices.",
+          "correspondence": "Finite vertex indices, the surface drawing, the matrix counting rule, and the spectral sum express the source objects and the same-order comparison.",
+          "definitions": "Section One defines the symmetric common-neighborhood matrix by its zero diagonal and counts of common neighbors. The energy sums absolute eigenvalues with multiplicity.",
+          "hypotheses": "The input is a finite simple graph embeddable in the torus, covering both graph classes stated in the source.",
+          "reviewer": "site-review-i3G5ubewVaIXbpeh4UG8grsImivsF6rVx0Sb8dqXWpA",
+          "scope": "The target covers the full planar or toroidal disjunction in Conjecture One, including finite graphs with isolated vertices.",
+          "source_statement": "Conjecture One on printed page eleven asks for the common-neighborhood energy bound for planar and toroidal simple graphs."
+        },
+        "dependencies": "The Lean statement imports Mathlib and defines the embedding, matrix, and energy locally. The paper gives the complete-graph benchmark.",
+        "domains": "The target ranges over natural vertex counts and simple graphs on a finite index set. The entries and energies are real.",
+        "evidence": {
+          "audit_sha256": "229a1e3052bb3183dfcff88cda4557f7bf3b9263e6fa9346da807e160738e1e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dc01640970c50be6fdcff4688b2c1f911b0263c1b9d538a0652a654197a9339"
+        },
+        "nonvacuity": "Edgeless finite graphs can be drawn by distinct points. A triangle has edges and can be drawn inside a disk in the torus.",
+        "preparer": "site-publication-79267ef65506ab8485395f0dc776aa5b4fb00f91",
+        "reviewer": "site-review-i3G5ubewVaIXbpeh4UG8grsImivsF6rVx0Sb8dqXWpA",
+        "source_sha256": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016",
+        "target_digest": "d9280180076abca924da27094dedfb915ac8d9a8bfcfbcbbfec8c8d4a86cbbbe"
+      },
       "source": {
         "authors": [
           "Rajat Kanti Nath",
@@ -37,7 +61,7 @@
         "revision": "79267ef65506ab8485395f0dc776aa5b4fb00f91",
         "sha256": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9280180076abca924da27094dedfb915ac8d9a8bfcfbcbbfec8c8d4a86cbbbe"
     }
   }
