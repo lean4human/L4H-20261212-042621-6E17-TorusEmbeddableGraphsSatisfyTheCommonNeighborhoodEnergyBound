@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|$ vertices.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "  ∀ (n : ℕ) (g : SimpleGraph (Fin n)), wishpoolEmbedsInTorus g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The torus is $S^1\\times S^1$. An embedding places vertices at distinct points and draws edges as simple continuous arcs joining their endpoints. The interiors of the arcs avoid all vertex points and are pairwise disjoint. With $\\gamma(G)$ denoting the minimum orientable genus of a surface in which $G$ embeds, torus embeddability means $\\gamma(G)\\le 1$. This includes planar graphs with $\\gamma(G)=0$. The paper uses “toroidal” for $\\gamma(G)=1$, so the two classes in its disjunction together are exactly the graphs embeddable in the torus.",
+      "id": "torus-embeddability",
+      "lean_fragment": "abbrev wishpoolTorus : Type :=\n  ↥(Metric.sphere (0 : ℂ) 1) × ↥(Metric.sphere (0 : ℂ) 1)\n\n/-- A drawing by distinct vertex points and simple arcs whose interiors are disjoint\nfrom the vertex points and from one another. Each edge is indexed once, in increasing order. -/\ndef wishpoolEmbedsInTorus {n : ℕ} (g : SimpleGraph (Fin n)) : Prop :=\n  let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ g.Adj e.1 e.2}\n  let Interval := ↥(Set.Icc (0 : ℝ) 1)\n  let left : Interval := ⟨0, by simp⟩\n  let right : Interval := ⟨1, by simp⟩\n  ∃ (vertex : Fin n → wishpoolTorus) (arc : Edge → Interval → wishpoolTorus),\n    Function.Injective vertex ∧\n    (∀ e, Continuous (arc e) ∧ Function.Injective (arc e) ∧\n      arc e left = vertex e.val.1 ∧ arc e right = vertex e.val.2) ∧\n    (∀ (e : Edge) (t : Interval), t.val ∈ Set.Ioo (0 : ℝ) 1 →\n      ∀ v, arc e t ≠ vertex v) ∧\n    (∀ (e f : Edge) (s t : Interval), e ≠ f →\n      s.val ∈ Set.Ioo (0 : ℝ) 1 → t.val ∈ Set.Ioo (0 : ℝ) 1 → arc e s ≠ arc f t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "环面为 $S^1\\times S^1$。嵌入将不同顶点放在不同点上，并以连接相应端点的简单连续弧表示各边。边弧的内部避开所有顶点，且两两不交。记 $\\gamma(G)$ 为图 $G$ 能够嵌入的可定向曲面的最小属，则可嵌入环面等价于 $\\gamma(G)\\le 1$，其中包括 $\\gamma(G)=0$ 的平面图。原文以 “toroidal” 专指 $\\gamma(G)=1$，因此猜想一所列的两类图合起来正是可嵌入环面的图。",
+      "id": "chinese-orientable-genus",
+      "lean_fragment": "abbrev wishpoolTorus : Type :=\n  ↥(Metric.sphere (0 : ℂ) 1) × ↥(Metric.sphere (0 : ℂ) 1)\n\n/-- A drawing by distinct vertex points and simple arcs whose interiors are disjoint\nfrom the vertex points and from one another. Each edge is indexed once, in increasing order. -/\ndef wishpoolEmbedsInTorus {n : ℕ} (g : SimpleGraph (Fin n)) : Prop :=\n  let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ g.Adj e.1 e.2}\n  let Interval := ↥(Set.Icc (0 : ℝ) 1)\n  let left : Interval := ⟨0, by simp⟩\n  let right : Interval := ⟨1, by simp⟩\n  ∃ (vertex : Fin n → wishpoolTorus) (arc : Edge → Interval → wishpoolTorus),\n    Function.Injective vertex ∧\n    (∀ e, Continuous (arc e) ∧ Function.Injective (arc e) ∧\n      arc e left = vertex e.val.1 ∧ arc e right = vertex e.val.2) ∧\n    (∀ (e : Edge) (t : Interval), t.val ∈ Set.Ioo (0 : ℝ) 1 →\n      ∀ v, arc e t ≠ vertex v) ∧\n    (∀ (e f : Edge) (s t : Interval), e ≠ f →\n      s.val ∈ Set.Ioo (0 : ℝ) 1 → t.val ∈ Set.Ioo (0 : ℝ) 1 → arc e s ≠ arc f t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its common-neighborhood matrix $C(G)$ is real symmetric, with\n$$\nC(G)_{uv}=\n\\begin{cases}\n0, & u=v,\\\\\n|N_G(u)\\cap N_G(v)|, & u\\ne v,\n\\end{cases}\n$$\nwhere $N_G(u)$ is the set of neighbors of $u$.",
+      "id": "common-neighborhood-matrix",
+      "lean_fragment": "noncomputable def wishpoolCNMatrix {V : Type} [Fintype V] (g : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)\n\nprivate theorem wishpoolCNMatrixIsHermitian {V : Type} [Fintype V] (g : SimpleGraph V) :\n    (wishpoolCNMatrix g).IsHermitian := by\n  classical\n  apply Matrix.IsHermitian.ext\n  intro i j\n  simp [wishpoolCNMatrix, eq_comm, and_comm, and_left_comm]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the CN energy by $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^{n}|\\lambda_i(C(G))|$, counting eigenvalues with multiplicity.",
+      "id": "cn-energy",
+      "lean_fragment": "noncomputable def wishpoolCNEnergy {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  let spectrum : Multiset ℝ := Finset.univ.val.map\n    (RCLike.ofReal ∘ (wishpoolCNMatrixIsHermitian g).eigenvalues)\n  exact (spectrum.map abs).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that every such $G$ embeddable in the torus satisfies\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n),\n$$\nwhere $K_n$ is the complete graph on $n$ vertices. For $n\\ge 1$, the complete-graph energy is $E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2)$. For $n=0$, both energies are zero.",
+      "id": "same-order-complete-graph-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (g : SimpleGraph (Fin n)), wishpoolEmbedsInTorus g →\n    wishpoolCNEnergy g ≤ wishpoolCNEnergy (⊤ : SimpleGraph (Fin n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79267ef65506ab8485395f0dc776aa5b4fb00f91",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the full planar or genus one conjecture using drawings on the torus and the absolute eigenvalue sum with multiplicity. It compares both graphs by the same definition, including at order zero.",
+      "credit": "Rajat Kanti Nath, Walaa Nabil Taha Fasfous, Kinkar Chandra Das and Yilun Shang posed Conjecture One and proved cases for commuting graphs of finite nonabelian groups. Their complete graph benchmark cites the earlier computation by Alwardi, Soner and Gutman.",
+      "motivation": "The conjecture asks whether embeddability in the torus bounds the common neighborhood energy of a finite simple graph by that of the complete graph with the same number of vertices.",
+      "statement": "Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|$ vertices. Its common-neighborhood matrix $C(G)$ is real symmetric, with\n$$\nC(G)_{uv}=\n\\begin{cases}\n0, & u=v,\\\\\n|N_G(u)\\cap N_G(v)|, & u\\ne v,\n\\end{cases}\n$$\nwhere $N_G(u)$ is the set of neighbors of $u$. Define the CN energy by $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^{n}|\\lambda_i(C(G))|$, counting eigenvalues with multiplicity. The conjecture is that every such $G$ embeddable in the torus satisfies\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n),\n$$\nwhere $K_n$ is the complete graph on $n$ vertices. For $n\\ge 1$, the complete-graph energy is $E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2)$. For $n=0$, both energies are zero.",
+      "title": "Nath and coauthors’ CN-energy conjecture for graphs embeddable in the torus"
+    },
+    "zh": {
+      "contribution": "形式化用环面上的无交叉画法表达嵌入，并按重数对共同邻域矩阵的特征值绝对值求和。命题涵盖平面图和属一图，且以统一定义处理零阶。",
+      "credit": "Rajat Kanti Nath、Walaa Nabil Taha Fasfous、Kinkar Chandra Das 和 Yilun Shang 提出猜想一，并证明了有限非阿贝尔群的交换图为平面图或属一图时的情形。论文的完全图基准引用 Alwardi、Soner 和 Gutman 的早期计算。",
+      "motivation": "该猜想询问环面嵌入能否保证有限简单图的共同邻域能量至多等于同阶完全图的能量。",
+      "statement": "设 $G=(V,E)$ 是有限简单无向图，顶点数为 $n=|V|$。它的共同邻域矩阵 $C(G)$ 是实对称矩阵，满足\n$$\nC(G)_{uv}=\n\\begin{cases}\n0, & u=v,\\\\\n|N_G(u)\\cap N_G(v)|, & u\\ne v,\n\\end{cases}\n$$\n其中 $N_G(u)$ 是 $u$ 的邻点集。按重数计入特征值，定义共同邻域能量 $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^{n}|\\lambda_i(C(G))|$。猜想断言，每个可嵌入环面的此类图 $G$ 都满足\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n),\n$$\n其中 $K_n$ 是有 $n$ 个顶点的完全图。 当 $n\\ge 1$ 时，完全图的能量为 $E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2)$。 当 $n=0$ 时，两边的能量均为零。",
+      "title": "Nath 等人关于可嵌入环面的图的共同邻域能量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042621-6E17-TorusEmbeddableGraphsSatisfyTheCommonNeighborhoodEnergyBound",
+  "review_scope": {
+    "boundary_cases": "The empty vertex type gives an empty spectrum and zero energy on both sides. The manuscript gives the complete graph formula for positive order.",
+    "correspondence": {
+      "conclusion": "The energy of the input graph is at most that of the complete graph with the same number of vertices.",
+      "correspondence": "Finite vertex indices, the surface drawing, the matrix counting rule, and the spectral sum express the source objects and the same-order comparison.",
+      "definitions": "Section One defines the symmetric common-neighborhood matrix by its zero diagonal and counts of common neighbors. The energy sums absolute eigenvalues with multiplicity.",
+      "hypotheses": "The input is a finite simple graph embeddable in the torus, covering both graph classes stated in the source.",
+      "reviewer": "site-review-i3G5ubewVaIXbpeh4UG8grsImivsF6rVx0Sb8dqXWpA",
+      "scope": "The target covers the full planar or toroidal disjunction in Conjecture One, including finite graphs with isolated vertices.",
+      "source_statement": "Conjecture One on printed page eleven asks for the common-neighborhood energy bound for planar and toroidal simple graphs."
+    },
+    "dependencies": "The Lean statement imports Mathlib and defines the embedding, matrix, and energy locally. The paper gives the complete-graph benchmark.",
+    "domains": "The target ranges over natural vertex counts and simple graphs on a finite index set. The entries and energies are real.",
+    "nonvacuity": "Edgeless finite graphs can be drawn by distinct points. A triangle has edges and can be drawn inside a disk in the torus.",
+    "preparer": "site-publication-79267ef65506ab8485395f0dc776aa5b4fb00f91",
+    "reviewer": "site-review-i3G5ubewVaIXbpeh4UG8grsImivsF6rVx0Sb8dqXWpA",
+    "source_sha256": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016",
+    "target_digest": "d9280180076abca924da27094dedfb915ac8d9a8bfcfbcbbfec8c8d4a86cbbbe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rajat Kanti Nath",
+      "Walaa Nabil Taha Fasfous",
+      "Kinkar Chandra Das",
+      "Yilun Shang"
+    ],
+    "locator": "Section Four, Conjecture One, printed page eleven, for graphs embeddable in the torus.",
+    "path": "README.md",
+    "prior_credit": "Nath, Fasfous, Das, and Shang posed the conjecture and gave the complete-graph benchmark. Their Theorems Fifteen and Sixteen establish the planar and genus-one cases for commuting graphs of finite nonabelian groups.\nNath、Fasfous、Das 和 Shang 提出猜想并给出完全图的比较基准。他们在定理十五和定理十六中证明了有限非阿贝尔群的交换图为平面图或恰好属一时的情形。",
+    "revision": "79267ef65506ab8485395f0dc776aa5b4fb00f91",
+    "sha256": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016"
+  },
+  "source_digest": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016",
+  "sources": {
+    "README.md": {
+      "sha256": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev wishpoolTorus : Type :=\n  ↥(Metric.sphere (0 : ℂ) 1) × ↥(Metric.sphere (0 : ℂ) 1)\n\n/-- A drawing by distinct vertex points and simple arcs whose interiors are disjoint\nfrom the vertex points and from one another. Each edge is indexed once, in increasing order. -/\ndef wishpoolEmbedsInTorus {n : ℕ} (g : SimpleGraph (Fin n)) : Prop :=\n  let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ g.Adj e.1 e.2}\n  let Interval := ↥(Set.Icc (0 : ℝ) 1)\n  let left : Interval := ⟨0, by simp⟩\n  let right : Interval := ⟨1, by simp⟩\n  ∃ (vertex : Fin n → wishpoolTorus) (arc : Edge → Interval → wishpoolTorus),\n    Function.Injective vertex ∧\n    (∀ e, Continuous (arc e) ∧ Function.Injective (arc e) ∧\n      arc e left = vertex e.val.1 ∧ arc e right = vertex e.val.2) ∧\n    (∀ (e : Edge) (t : Interval), t.val ∈ Set.Ioo (0 : ℝ) 1 →\n      ∀ v, arc e t ≠ vertex v) ∧\n    (∀ (e f : Edge) (s t : Interval), e ≠ f →\n      s.val ∈ Set.Ioo (0 : ℝ) 1 → t.val ∈ Set.Ioo (0 : ℝ) 1 → arc e s ≠ arc f t)\n\nnoncomputable def wishpoolCNMatrix {V : Type} [Fintype V] (g : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)\n\nprivate theorem wishpoolCNMatrixIsHermitian {V : Type} [Fintype V] (g : SimpleGraph V) :\n    (wishpoolCNMatrix g).IsHermitian := by\n  classical\n  apply Matrix.IsHermitian.ext\n  intro i j\n  simp [wishpoolCNMatrix, eq_comm, and_comm, and_left_comm]\n\nnoncomputable def wishpoolCNEnergy {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  let spectrum : Multiset ℝ := Finset.univ.val.map\n    (RCLike.ofReal ∘ (wishpoolCNMatrixIsHermitian g).eigenvalues)\n  exact (spectrum.map abs).sum\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (g : SimpleGraph (Fin n)), wishpoolEmbedsInTorus g →\n    wishpoolCNEnergy g ≤ wishpoolCNEnergy (⊤ : SimpleGraph (Fin n))\n",
+    "state": "preparing",
+    "target_digest": "d9280180076abca924da27094dedfb915ac8d9a8bfcfbcbbfec8c8d4a86cbbbe"
+  },
+  "target_id": "proposition"
+}
