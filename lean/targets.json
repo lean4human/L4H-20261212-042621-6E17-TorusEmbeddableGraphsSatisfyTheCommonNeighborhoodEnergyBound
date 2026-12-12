@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-042621-6E17-TorusEmbeddableGraphsSatisfyTheCommonNeighborhoodEnergyBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|$ vertices. Its common-neighborhood matrix $C(G)$ is real symmetric, with\n$$\nC(G)_{uv}=\n\\begin{cases}\n0, & u=v,\\\\\n|N_G(u)\\cap N_G(v)|, & u\\ne v,\n\\end{cases}\n$$\nwhere $N_G(u)$ is the set of neighbors of $u$. Define the CN energy by $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^{n}|\\lambda_i(C(G))|$, counting eigenvalues with multiplicity. The conjecture is that every such $G$ embeddable in the torus satisfies\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n),\n$$\nwhere $K_n$ is the complete graph on $n$ vertices. For $n\\ge 1$, the complete-graph energy is $E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2)$. For $n=0$, both energies are zero.",
+          "title": "Nath and coauthors’ CN-energy conjecture for graphs embeddable in the torus",
+          "value": "The conjecture asks whether embeddability in a surface of orientable genus one bounds the common-neighborhood energy of a simple graph by that of the complete graph of the same order."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单无向图，顶点数为 $n=|V|$。它的共同邻域矩阵 $C(G)$ 是实对称矩阵，满足\n$$\nC(G)_{uv}=\n\\begin{cases}\n0, & u=v,\\\\\n|N_G(u)\\cap N_G(v)|, & u\\ne v,\n\\end{cases}\n$$\n其中 $N_G(u)$ 是 $u$ 的邻点集。按重数计入特征值，定义共同邻域能量 $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^{n}|\\lambda_i(C(G))|$。猜想断言，每个可嵌入环面的此类图 $G$ 都满足\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n),\n$$\n其中 $K_n$ 是有 $n$ 个顶点的完全图。 当 $n\\ge 1$ 时，完全图的能量为 $E_{\\mathrm{CN}}(K_n)=2(n-1)(n-2)$。 当 $n=0$ 时，两边的能量均为零。",
+          "title": "Nath 等人关于可嵌入环面的图的共同邻域能量猜想",
+          "value": "该猜想检验环面嵌入这一拓扑条件能否保证简单图的共同邻域能量至多为同阶完全图的能量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rajat Kanti Nath",
+          "Walaa Nabil Taha Fasfous",
+          "Kinkar Chandra Das",
+          "Yilun Shang"
+        ],
+        "locator": "Section Four, Conjecture One, printed page eleven, for graphs embeddable in the torus.",
+        "path": "README.md",
+        "prior_credit": "Nath, Fasfous, Das, and Shang posed the conjecture and gave the complete-graph benchmark. Their Theorems Fifteen and Sixteen establish the planar and genus-one cases for commuting graphs of finite nonabelian groups.\nNath、Fasfous、Das 和 Shang 提出猜想并给出完全图的比较基准。他们在定理十五和定理十六中证明了有限非阿贝尔群的交换图为平面图或恰好属一时的情形。",
+        "revision": "2923e934a8b39fabb29697fa6d021a6c9fb1e929",
+        "sha256": "666a85462f20e618624f2ba2fb35188f3e95c23747c6b92602ff58a391cd21f7"
+      },
+      "state": "preparing",
+      "target_digest": "d9280180076abca924da27094dedfb915ac8d9a8bfcfbcbbfec8c8d4a86cbbbe"
+    }
+  }
 }
