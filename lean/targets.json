@@ -34,8 +34,8 @@
         "locator": "Section Four, Conjecture One, printed page eleven, for graphs embeddable in the torus.",
         "path": "README.md",
         "prior_credit": "Nath, Fasfous, Das, and Shang posed the conjecture and gave the complete-graph benchmark. Their Theorems Fifteen and Sixteen establish the planar and genus-one cases for commuting graphs of finite nonabelian groups.\nNath、Fasfous、Das 和 Shang 提出猜想并给出完全图的比较基准。他们在定理十五和定理十六中证明了有限非阿贝尔群的交换图为平面图或恰好属一时的情形。",
-        "revision": "2923e934a8b39fabb29697fa6d021a6c9fb1e929",
-        "sha256": "666a85462f20e618624f2ba2fb35188f3e95c23747c6b92602ff58a391cd21f7"
+        "revision": "79267ef65506ab8485395f0dc776aa5b4fb00f91",
+        "sha256": "94e5e2f56b9551fa917a6455751c3013541ca431e2656d5f879583b15a04b016"
       },
       "state": "preparing",
       "target_digest": "d9280180076abca924da27094dedfb915ac8d9a8bfcfbcbbfec8c8d4a86cbbbe"
